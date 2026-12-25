@@ -70,10 +70,10 @@ server {
 
     server_name 52.221.244.76;
 
-    # Redirect homepage to login
+    <!-- # Redirect homepage to login
     location = / {
         return 302 /auth/login;
-    }
+    } -->
 
 
     # Frontend - Next.js
