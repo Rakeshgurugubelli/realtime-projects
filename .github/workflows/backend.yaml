@@ -1,10 +1,13 @@
-name: Foodiehub ci and CD
+name: backend CD
 
 on:
   push:
     branches: ['main']
   pull_request:
   workflow_dispatch:
+  workflow_run:
+    workflows: ["Foodiehub ci and CD"]
+    types: [completed]
 
 concurrency:
   group: ci-${{ github.ref }}
