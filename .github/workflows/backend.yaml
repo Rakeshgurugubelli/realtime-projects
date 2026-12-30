@@ -1,0 +1,68 @@
+name: Foodiehub ci and CD
+
+on:
+  push:
+    branches: ['main']
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  NODE_VERSION: "20"
+  NPM_VERSION: "11"
+
+
+jobs:
+  secrets:
+    name: Secret scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # Gitleaks diffs the pushed range, so it needs history, not a shallow
+          # clone — otherwise a secret added in an earlier commit of the same
+          # branch goes unnoticed.
+          fetch-depth: 0
+
+      - name: Scan for committed secrets
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  server:
+    name: Server (lint, typecheck, test, build)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: client/package-lock.json
+
+      - name: Install
+        working-directory: client
+        run: npm ci
+
+      - name: Typecheck
+        working-directory: client
+        run: npm run typecheck
+
+      # The suite is self-contained: it runs against mongodb-memory-server and a
+      # mocked Stripe/Resend, and supplies its own env defaults from
+      # tests/setupEnv.ts, so it needs nothing configured here.
+      - name: Test
+        working-directory: client
+        run: npm test -- --ci --runInBand
+
+      - name: Build
+        working-directory: client
+        run: npm run build
+
+          
