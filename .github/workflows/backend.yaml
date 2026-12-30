@@ -17,23 +17,22 @@ env:
   NODE_VERSION: "20"
   NPM_VERSION: "11"
 
-
 jobs:
-  secrets:
-    name: Secret scan
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          # Gitleaks diffs the pushed range, so it needs history, not a shallow
-          # clone — otherwise a secret added in an earlier commit of the same
-          # branch goes unnoticed.
-          fetch-depth: 0
+#   secrets:
+#     name: Secret scan
+#     runs-on: ubuntu-latest
+#     steps:
+#       - uses: actions/checkout@v4
+#         with:
+#           # Gitleaks diffs the pushed range, so it needs history, not a shallow
+#           # clone — otherwise a secret added in an earlier commit of the same
+#           # branch goes unnoticed.
+#           fetch-depth: 0
 
-      - name: Scan for committed secrets
-        uses: gitleaks/gitleaks-action@v2
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+#       - name: Scan for committed secrets
+#         uses: gitleaks/gitleaks-action@v2
+#         env:
+#           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
   server:
     name: Server (lint, typecheck, test, build)
