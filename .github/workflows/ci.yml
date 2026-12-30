@@ -21,7 +21,7 @@ env:
 jobs:
   secrets:
     name: Secret scan
-    runs-on: self-hosted
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
@@ -37,7 +37,7 @@ jobs:
 
   server:
     name: Server (lint, typecheck, test, build)
-    runs-on: self-hosted
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
