@@ -35,7 +35,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-  server:
+  frontend:
     name: Server (lint, typecheck, test, build)
     runs-on: ubuntu-latest
     steps:
